@@ -1,0 +1,86 @@
+body {
+  margin: 10px 14px;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+.sql-gateway {
+  width: 100%;
+}
+
+.sql-gateway form {
+  width: 480px;
+  max-width: 100%;
+}
+
+h1 {
+  margin: 0 0 8px;
+  color: #008b8b;
+  font-size: 1.25em;
+  line-height: 1.4;
+}
+
+.description {
+  margin: 0 0 8px;
+}
+
+form label {
+  display: block;
+  margin-bottom: 10px;
+  font-weight: bold;
+}
+
+textarea {
+  box-sizing: border-box;
+  display: block;
+  width: 100%;
+  height: 88px;
+  margin: 0 0 4px;
+  padding: 2px;
+  border: 1px solid #767676;
+  font: inherit;
+  font-family: "Courier New", Courier, monospace;
+  resize: vertical;
+}
+
+button {
+  padding: 1px 5px;
+  font: inherit;
+}
+
+.sql-result {
+  margin-top: 10px;
+}
+
+.sql-result h2 {
+  margin: 0 0 8px;
+  font-size: 1em;
+}
+
+.result-message {
+  margin: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.result-content {
+  overflow-x: auto;
+}
+
+.result-content table {
+  width: auto;
+  border-collapse: collapse;
+  font: inherit;
+}
+
+.result-content th,
+.result-content td {
+  border: 1px solid #888;
+  padding: 4px;
+  text-align: left;
+}
+
+.result-content p {
+  margin: 0;
+}
