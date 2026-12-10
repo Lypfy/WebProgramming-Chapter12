@@ -1,86 +1,114 @@
+* {
+  box-sizing: border-box;
+}
+
 body {
-  margin: 10px 14px;
-  font-family: Arial, Helvetica, sans-serif;
-  font-size: 16px;
-  line-height: 1.4;
+  font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: #333;
+  background-color: #f4f6f8;
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
 }
 
-.sql-gateway {
-  width: 100%;
+.container {
+  max-width: 600px;
+  margin: 2rem auto;
+  background-color: #ffffff;
+  padding: 2.5rem;
+  border-radius: 8px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
 }
 
-.sql-gateway form {
-  width: 480px;
-  max-width: 100%;
-}
 
 h1 {
-  margin: 0 0 8px;
-  color: #008b8b;
-  font-size: 1.25em;
-  line-height: 1.4;
+  color: #007a78;
+  font-size: 1.8rem;
+  margin: 0 auto 0.5rem auto;
 }
 
 .description {
-  margin: 0 0 8px;
+  color: #555;
+  margin: 0 0 1.5rem 0;
 }
 
-form label {
-  display: block;
-  margin-bottom: 10px;
-  font-weight: bold;
+.form-section {
+  border: none;
+  padding: 0;
+  margin: 0 0 1.5rem 0;
 }
 
-textarea {
-  box-sizing: border-box;
-  display: block;
+.field-row {
+  display: flex;
+  align-items: center;
+  margin-bottom: 0.8rem;
+}
+
+.field-row label {
+  width: 8.5rem;
+  font-weight: 600;
+  color: #444;
+  flex-shrink: 0;
+}
+
+.field-row span {
+  color: #111;
+  font-weight: 500;
+}
+
+.final-text {
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+  border-top: 2px solid #edf0f2;
+}
+
+.field-row input[type="text"],
+.field-row input[type="email"] {
   width: 100%;
-  height: 88px;
-  margin: 0 0 4px;
-  padding: 2px;
-  border: 1px solid #767676;
-  font: inherit;
-  font-family: "Courier New", Courier, monospace;
-  resize: vertical;
+  max-width: 18rem;
+  padding: 0.45rem 0.65rem;
+  border: 1px solid #ccd0d5;
+  border-radius: 4px;
+  font-size: 0.95rem;
+  outline: none;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
 }
 
-button {
-  padding: 1px 5px;
-  font: inherit;
+.field-row input:focus,
+.select-row select:focus {
+  border-color: #007a78;
+  box-shadow: 0 0 0 3px rgba(0, 122, 120, 0.15);
 }
 
-.sql-result {
-  margin-top: 10px;
+.action-row {
+  margin-top: 1.5rem;
+  padding-top: 0.5rem;
 }
 
-.sql-result h2 {
-  margin: 0 0 8px;
-  font-size: 1em;
+.btn-submit {
+  background-color: #007a78;
+  color: #ffffff;
+  border: none;
+  padding: 0.6rem 1.6rem;
+  font-size: 1rem;
+  font-weight: 600;
+  border-radius: 4px;
+  cursor: pointer;
+  transition:
+    background-color 0.2s,
+    transform 0.1s;
 }
 
-.result-message {
-  margin: 0;
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
+.btn-submit:hover {
+  background-color: #005f5d;
 }
 
-.result-content {
-  overflow-x: auto;
-}
-
-.result-content table {
-  width: auto;
-  border-collapse: collapse;
-  font: inherit;
-}
-
-.result-content th,
-.result-content td {
-  border: 1px solid #888;
-  padding: 4px;
-  text-align: left;
-}
-
-.result-content p {
-  margin: 0;
+.btn-submit:active {
+  background-color: #007a78;
 }
