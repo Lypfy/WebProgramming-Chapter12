@@ -6,8 +6,9 @@ import jakarta.servlet.annotation.WebListener;
 
 @WebListener
 public class DatabaseLifecycleListener implements ServletContextListener {
+
     @Override
     public void contextDestroyed(ServletContextEvent event) {
-        DatabaseConfig.closeConnectionPool();
+        DatabaseConfig.closePool();
     }
 }

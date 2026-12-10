@@ -28,18 +28,11 @@ public class EmailListServlet extends HttpServlet {
     protected void doPost(HttpServletRequest request, HttpServletResponse response)
         throws ServletException, IOException {
         request.setCharacterEncoding("UTF-8");
-        String email = readField(request, "email");
-        String firstName = readField(request, "firstName");
-        String lastName = readField(request, "lastName");
+        String email = request.getParameter("email");
+        String firstName = request.getParameter("firstName");
+        String lastName = request.getParameter("lastName");
         User user = new User(email, firstName, lastName);
         request.setAttribute("user", user);
-
-        if (email.isEmpty() || firstName.isEmpty() || lastName.isEmpty()) {
-            response.setStatus(HttpServletResponse.SC_BAD_REQUEST);
-            request.setAttribute("message", "Enter your email address and both names.");
-            doGet(request, response);
-            return;
-        }
 
         String view = FORM_VIEW;
         try {
@@ -47,7 +40,7 @@ public class EmailListServlet extends HttpServlet {
                 view = THANKS_VIEW;
             } else {
                 response.setStatus(HttpServletResponse.SC_CONFLICT);
-                request.setAttribute("message", "This email address is already subscribed.");
+                request.setAttribute("message", "This email address already exists, please enter a different email address.");
             }
         } catch (SQLException e) {
             log("Could not save an email list subscription", e);
@@ -56,10 +49,5 @@ public class EmailListServlet extends HttpServlet {
         }
 
         request.getRequestDispatcher(view).forward(request, response);
-    }
-
-    private static String readField(HttpServletRequest request, String name) {
-        String value = request.getParameter(name);
-        return value == null ? "" : value.strip();
     }
 }
