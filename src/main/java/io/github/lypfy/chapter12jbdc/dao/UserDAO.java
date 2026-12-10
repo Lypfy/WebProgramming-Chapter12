@@ -4,7 +4,7 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.SQLException;
 
-import io.github.lypfy.chapter12jbdc.config.DatabaseConfig;
+import io.github.lypfy.chapter12jbdc.config.ConnectionPool;
 import io.github.lypfy.chapter12jbdc.model.User;
 
 public class UserDAO {
@@ -21,7 +21,8 @@ public class UserDAO {
     private static final String DELETE_SQL = "DELETE FROM public.users WHERE email = ?";
 
     public int insert(User user) throws SQLException {
-        try (Connection connection = DatabaseConfig.getConnection();
+        ConnectionPool pool = ConnectionPool.getInstance();
+        try (Connection connection = pool.getConnection();
              PreparedStatement statement = connection.prepareStatement(INSERT_SQL)) {
             statement.setString(1, user.getEmail());
             statement.setString(2, user.getFirstName());
@@ -31,7 +32,8 @@ public class UserDAO {
     }
 
     public int update(User user) throws SQLException {
-        try (Connection connection = DatabaseConfig.getConnection();
+        ConnectionPool pool = ConnectionPool.getInstance();
+        try (Connection connection = pool.getConnection();
              PreparedStatement statement = connection.prepareStatement(UPDATE_SQL)) {
             statement.setString(1, user.getFirstName());
             statement.setString(2, user.getLastName());
@@ -41,7 +43,8 @@ public class UserDAO {
     }
 
     public int delete(User user) throws SQLException {
-        try (Connection connection = DatabaseConfig.getConnection();
+        ConnectionPool pool = ConnectionPool.getInstance();
+        try (Connection connection = pool.getConnection();
              PreparedStatement statement = connection.prepareStatement(DELETE_SQL)) {
             statement.setString(1, user.getEmail());
             return statement.executeUpdate();

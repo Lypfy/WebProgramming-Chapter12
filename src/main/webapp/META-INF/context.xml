@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Context>
+    <Resource name="jdbc/chapter12"
+              auth="Container"
+              type="javax.sql.DataSource"
+              factory="org.apache.tomcat.dbcp.dbcp2.BasicDataSourceFactory"
+              closeMethod="close"
+              driverClassName="org.postgresql.Driver"
+              url="${DB_URL}"
+              username="${DB_USERNAME}"
+              password="${DB_PASSWORD}"
+              maxTotal="5"
+              maxIdle="5"
+              minIdle="0"
+              maxWaitMillis="15000" />
+</Context>
