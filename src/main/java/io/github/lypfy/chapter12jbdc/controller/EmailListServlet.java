@@ -1,5 +1,5 @@
 package io.github.lypfy.chapter12jbdc.controller;
-import io.github.lypfy.chapter12jbdc.util.MailUtilGmail;
+import io.github.lypfy.chapter12jbdc.util.MailUtilGas;
 
 import java.io.IOException;
 
@@ -55,7 +55,7 @@ public class EmailListServlet extends HttpServlet {
                 boolean isBodyHTML = false;
 
                 try {
-                    MailUtilGmail.sendMail(to, from, subject, body, isBodyHTML);
+                    MailUtilGas.sendMail(to, from, subject, body, isBodyHTML);
                 } catch (MessagingException e) {
                     String errorMessage
                             = "ERROR: Unable to send email. "
