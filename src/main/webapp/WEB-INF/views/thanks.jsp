@@ -12,6 +12,9 @@
     <main class="container">
       <h1>Thanks for joining our email list!</h1>
       <p class="description">Here is the information that you entered:</p>
+      <c:if test="${not empty errorMessage}">
+        <p style="color: red;">${errorMessage}</p>
+      </c:if>
 
       <section class="thanks-form-section">
         <section class="field-row">
