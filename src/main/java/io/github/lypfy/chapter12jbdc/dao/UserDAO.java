@@ -1,53 +1,60 @@
 package io.github.lypfy.chapter12jbdc.dao;
 
-import java.sql.Connection;
-import java.sql.PreparedStatement;
-import java.sql.SQLException;
+import java.util.function.Consumer;
 
-import io.github.lypfy.chapter12jbdc.config.ConnectionPool;
 import io.github.lypfy.chapter12jbdc.model.User;
+import io.github.lypfy.chapter12jbdc.util.DBUtil;
+import jakarta.persistence.EntityManager;
+import jakarta.persistence.EntityTransaction;
+import jakarta.persistence.NoResultException;
+import jakarta.persistence.TypedQuery;
 
 public class UserDAO {
-    private static final String INSERT_SQL = """
-        INSERT INTO public.users (email, firstname, lastname)
-        VALUES (?, ?, ?)
-        ON CONFLICT (email) DO NOTHING
-        """;
-    private static final String UPDATE_SQL = """
-        UPDATE public.users
-        SET firstname = ?, lastname = ?
-        WHERE email = ?
-        """;
-    private static final String DELETE_SQL = "DELETE FROM public.users WHERE email = ?";
 
-    public int insert(User user) throws SQLException {
-        ConnectionPool pool = ConnectionPool.getInstance();
-        try (Connection connection = pool.getConnection();
-             PreparedStatement statement = connection.prepareStatement(INSERT_SQL)) {
-            statement.setString(1, user.getEmail());
-            statement.setString(2, user.getFirstName());
-            statement.setString(3, user.getLastName());
-            return statement.executeUpdate();
+    public static void insert(User user) {
+        executeInTransaction(em -> em.persist(user));
+    }
+
+    public static void update(User user) {
+        executeInTransaction(em -> em.merge(user));
+    }
+
+    public static void delete(User user) {
+        executeInTransaction(em -> em.remove(em.merge(user)));
+    }
+
+    public static User selectUser(String email) {
+        EntityManager em = DBUtil.getEmFactory().createEntityManager();
+        String qString = "SELECT u FROM User u WHERE u.email = :email";
+        TypedQuery<User> q = em.createQuery(qString, User.class);
+        q.setParameter("email", email);
+        try {
+            return q.getSingleResult();
+        } catch (NoResultException e) {
+            return null;
+        } finally {
+            em.close();
         }
     }
 
-    public int update(User user) throws SQLException {
-        ConnectionPool pool = ConnectionPool.getInstance();
-        try (Connection connection = pool.getConnection();
-             PreparedStatement statement = connection.prepareStatement(UPDATE_SQL)) {
-            statement.setString(1, user.getFirstName());
-            statement.setString(2, user.getLastName());
-            statement.setString(3, user.getEmail());
-            return statement.executeUpdate();
-        }
+    public static boolean emailExists(String email) {
+        return selectUser(email) != null;
     }
 
-    public int delete(User user) throws SQLException {
-        ConnectionPool pool = ConnectionPool.getInstance();
-        try (Connection connection = pool.getConnection();
-             PreparedStatement statement = connection.prepareStatement(DELETE_SQL)) {
-            statement.setString(1, user.getEmail());
-            return statement.executeUpdate();
+    private static void executeInTransaction(Consumer<EntityManager> action) {
+        EntityManager em = DBUtil.getEmFactory().createEntityManager();
+        EntityTransaction trans = em.getTransaction();
+        trans.begin();
+        try {
+            action.accept(em);
+            trans.commit();
+        } catch (Exception e) {
+            if (trans.isActive()) {
+                trans.rollback();
+            }
+            throw e;
+        } finally {
+            em.close();
         }
     }
 }

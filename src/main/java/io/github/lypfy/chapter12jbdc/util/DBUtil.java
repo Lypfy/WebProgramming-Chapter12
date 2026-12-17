@@ -1,32 +1,13 @@
 package io.github.lypfy.chapter12jbdc.util;
 
-import java.sql.PreparedStatement;
-import java.sql.ResultSet;
-import java.sql.SQLException;
-import java.sql.Statement;
+import jakarta.persistence.EntityManagerFactory;
+import jakarta.persistence.Persistence;
 
 public class DBUtil {
-    public static void closeStatement(Statement s) {
-        try {
-            if (s != null) {
-                s.close();
-            }
-        } catch (SQLException e) {
-            e.printStackTrace();
-        }
-    }
+    private static final EntityManagerFactory emf =
+            Persistence.createEntityManagerFactory("chapter12PU");
 
-    public static void closePreparedStatement(PreparedStatement ps) {
-        closeStatement(ps);
-    }
-
-    public static void closeResultSet(ResultSet rs) {
-        try {
-            if (rs != null) {
-                rs.close();
-            }
-        } catch (SQLException e) {
-            e.printStackTrace();
-        }
+    public static EntityManagerFactory getEmFactory() {
+        return emf;
     }
 }
